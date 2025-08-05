@@ -1,0 +1,62 @@
+﻿<Window x:Class="IPClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IPClient"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0"  Grid.Column="1">
+            <Button Width="80" Height="50" Margin="10" Click="ImportButton_Click">导入文件</Button>
+            <Button  Width="80"  Height="50" Margin="10" Click="Generate_Click">生成</Button>
+        </StackPanel>
+
+        <StackPanel>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="3*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Row="0"  Height="30" Margin="10">端口：</Label>
+                <TextBox  Grid.Row="0" Grid.Column="1" x:Name="txt_Port" Text="{Binding Porty}"  Height="30" Margin="10"/>
+                <Label Grid.Row="1"  Height="30" Margin="10">前缀：</Label>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txt_prefix" Text="{Binding Prefix}"  Height="30" Margin="10"/>
+                <Label Grid.Row="2"  Height="30" Margin="10">开始：</Label>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txt_start" Text="{Binding Start}" Height="30" Margin="10"/>
+            </Grid>
+
+        </StackPanel>
+
+        <RichTextBox Grid.Row="1" Grid.Column="0">
+            <FlowDocument>
+                <Paragraph>
+                    <Run Text="{Binding RouteRulestr}" />
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
+        <RichTextBox Grid.Row="1" Grid.Column="1" >
+            <FlowDocument>
+                <Paragraph>
+                    <Run Text="{Binding OutRulestr}" />
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
+    </Grid>
+</Window>
